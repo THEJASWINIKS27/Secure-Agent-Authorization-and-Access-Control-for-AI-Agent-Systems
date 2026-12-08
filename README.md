@@ -99,6 +99,32 @@ The production profile uses PostgreSQL, an isolated runtime database account, sc
 
 The database is persisted in a Docker volume. User passwords use salted PBKDF2-HMAC-SHA256 hashes; browser sessions, one-time 30-minute password-reset tokens, and 24-hour email-verification tokens are stored as SHA-256 digests. Verification and password-reset links carry their tokens in URL fragments, which browsers do not send to the web server. Pending users can request a new verification email at most once per minute. A successful password reset revokes that account's existing sessions. SMTP delivery is required for verification and password recovery; reset and resend responses do not disclose whether an email belongs to an account or expose tokens in production. The runtime database role is denied update/delete/truncate on audit and escalation-outcome tables; PostgreSQL superusers remain able to alter them. Establish and regularly test encrypted, off-host backups and a retention policy for audit records before a company pilot. For example, use the organization's secret manager for all `.env` values and restrict access to the Docker host and PostgreSQL backups.
 
+## Deploy the dashboard on Vercel
+
+Vercel runs the FastAPI app as a serverless function; it does not run this project's Docker Compose stack, PostgreSQL container, Caddy proxy, or persistent volumes. Use an external PostgreSQL provider and an SMTP relay. The repository includes `app.py` as the Python runtime entrypoint. Local Compose deployment remains available and unchanged.
+
+1. Create a PostgreSQL database with a pooled connection URL for the app. Prefer separate migration-owner and runtime roles; give the runtime role only the access it needs. Neon is one managed PostgreSQL option.
+2. Configure an SMTP relay and verify your sender domain. Resend supports SMTP; use `smtp.resend.com`, port `587`, username `resend`, and the SMTP password/API key from that provider. Never put credentials in the repository.
+3. Import `THEJASWINIKS27/Secure-Agent-Authorization-and-Access-Control-for-AI-Agent-Systems` in Vercel. Select the repository root as the project root and configure these **Production** environment variables in Vercel Project Settings:
+
+   | Variable | Value |
+   | --- | --- |
+   | `APP_ENV` | `production` |
+   | `ADMIN_API_KEY` | A unique random value of at least 32 characters |
+   | `DATABASE_URL` | The runtime-role PostgreSQL URL; use the provider's pooled URL |
+   | `DEMO_SEED` | `false` |
+   | `SMTP_HOST` | `smtp.resend.com` (or your SMTP provider's host) |
+   | `SMTP_PORT` | `587` |
+   | `SMTP_USERNAME` | `resend` (or the value from your SMTP provider) |
+   | `SMTP_PASSWORD` | The SMTP credential from your provider |
+   | `SMTP_FROM_EMAIL` | An address on your verified sender domain |
+   | `SMTP_STARTTLS` | `true` |
+   | `PUBLIC_BASE_URL` | Your HTTPS Vercel deployment URL |
+
+   Generate an admin key locally with `python -c "import secrets; print(secrets.token_hex(32))"` and enter it directly in Vercel. Do not use the example or local development key. Keep Preview deployments unconfigured or use separate test credentials and a separate database.
+4. Before sending production traffic, apply migrations to the database using the migration-owner URL from a trusted local terminal: set `DATABASE_URL` to that URL, run `python -m alembic upgrade head`, then clear the terminal variable. Do not use the runtime-role URL for migrations or commit either URL.
+5. Deploy from Vercel and verify `/healthz`, account verification email delivery, and the dashboard. The application stores all persistent state in PostgreSQL; files written to a Vercel function's local filesystem are not durable.
+
 ## Security boundary and production status
 
 This is a **production-oriented self-hosted baseline**, not a claim of security certification or a substitute for an organization's security review. It now has separately authenticated administrator and email-verified read-only user accounts, salted password hashes, expiring browser sessions, one-time email password resets, per-agent random credentials stored as SHA-256 hashes, strict request schemas, PostgreSQL persistence, versioned schema migrations, an unprivileged read-only API container, a private database network, and HTTPS reverse-proxy configuration. Read-only accounts share the installation's overview, agent registry, and policy data; audit, security-posture, simulator, and management functions remain administrator-only. Keep TLS enabled, replace all sample secrets, secure backups and host access, monitor logs, configure upstream rate limiting, and perform threat modeling, penetration testing, and operational recovery testing before production use.
