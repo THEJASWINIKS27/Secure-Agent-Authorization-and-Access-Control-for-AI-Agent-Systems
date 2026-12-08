@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17151e">
+  <title>Sentinel | AI Access Governance</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1020;--panel:#111a2e;--panel2:#151f35;--line:#25314a;--muted:#93a0b8;--text:#edf2ff;--cyan:#58d6d1;--green:#52d69a;--red:#ff7185;--amber:#ffc66e;--blue:#7c9cff}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 60% -15%,#1c2e4c 0,transparent 42%),var(--bg);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text)}
+    button,input,select{font:inherit}button{cursor:pointer}.shell{min-height:100vh;display:grid;grid-template-columns:238px 1fr}.sidebar{border-right:1px solid var(--line);background:#0b1120eF;padding:25px 16px;display:flex;flex-direction:column;gap:30px}.brand{display:flex;align-items:center;gap:11px;padding:0 10px}.brand-icon{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#55ddd0,#658cff);display:grid;place-items:center;color:#07111f;font-weight:900;font-size:19px;box-shadow:0 7px 24px #58d6d133}.brand b{display:block;font-size:15px;letter-spacing:.03em}.brand small{color:var(--muted);font-size:11px}.nav-label{padding:0 12px;color:#75839c;text-transform:uppercase;font-weight:700;font-size:10px;letter-spacing:.13em}.nav{display:grid;gap:5px}.nav button{background:none;border:0;text-align:left;color:#9aa8bf;padding:11px 12px;border-radius:9px;display:flex;gap:11px;align-items:center}.nav button:hover,.nav button.active{background:#18243a;color:var(--text)}.nav button.active{box-shadow:inset 2px 0 var(--cyan)}.nav-icon{width:18px;text-align:center;color:var(--cyan)}.side-bottom{margin-top:auto;padding:14px 12px;border:1px solid var(--line);border-radius:12px;background:#10182a}.online{display:flex;gap:8px;align-items:center;font-weight:600;font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #52d69a99}.side-bottom small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
+    main{padding:30px clamp(20px,4vw,58px) 55px;max-width:1580px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:27px}.eyebrow{color:var(--cyan);text-transform:uppercase;letter-spacing:.15em;font-size:10px;font-weight:750}.top h1{font-size:27px;letter-spacing:-.04em;margin:4px 0}.subtitle{color:var(--muted);margin:0}.top-actions{display:flex;align-items:center;gap:10px}.pill,.button{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:#121b2d;color:var(--text);font-size:12px}.pill{display:flex;align-items:center;gap:8px;color:#c6d3e9}.button:hover{border-color:#49627f;background:#17243b}.button.primary{background:linear-gradient(110deg,#246a78,#385e9a);border-color:#427d99;font-weight:650}.button.small{padding:6px 9px;font-size:11px}.button:disabled{opacity:.5;cursor:wait}.grid{display:grid;gap:16px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:linear-gradient(150deg,#141e32,#101728);border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 10px 28px #00000014}.metric-head{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}.metric-icon{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;background:#1b2942;color:var(--cyan)}.metric-value{font-size:27px;font-weight:700;letter-spacing:-.04em;margin:11px 0 0}.metric-note{font-size:11px;color:#8492aa;margin-top:1px}.content-grid{grid-template-columns:minmax(0,1.55fr) minmax(290px,.9fr);align-items:start}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.section-head h2{font-size:14px;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:3px 0 0}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}th{text-align:left;color:#8492aa;font-weight:550;font-size:10px;text-transform:uppercase;letter-spacing:.08em;padding:10px 9px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:11px 9px;border-bottom:1px solid #202b40;color:#d5dced;vertical-align:middle}tbody tr:last-child td{border-bottom:0}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px}.agent-name{font-weight:650}.agent-role{color:var(--muted);font-size:11px}.badge{display:inline-flex;gap:6px;align-items:center;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:700;letter-spacing:.04em}.badge.active,.badge.allow{background:#153a32;color:var(--green)}.badge.denied,.badge.suspended,.badge.revoked{background:#411f2c;color:var(--red)}.badge.alert{background:#41351f;color:var(--amber)}.activity td{padding-top:12px;padding-bottom:12px}.activity-reason{max-width:330px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#aab6ca}.stack{display:grid;gap:16px}.policy-row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #202b40}.policy-row:last-child{border-bottom:0}.policy-name{font-weight:600;font-size:12px}.policy-desc{color:var(--muted);font-size:11px;margin-top:3px}.quick-actions{display:flex;flex-wrap:wrap;gap:8px}.view{display:none}.view.active{display:block}.sim-layout{grid-template-columns:minmax(290px,.8fr) minmax(0,1.2fr);align-items:start}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{color:#aab6ca;font-size:11px}.field input,.field select{width:100%;border:1px solid #2b3953;background:#0d1525;color:var(--text);border-radius:8px;padding:10px 11px;outline:none}.field input:focus,.field select:focus{border-color:#58d6d1}.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}.result{min-height:175px;display:grid;place-items:center;text-align:center;color:var(--muted)}.result.ready{display:block;text-align:left}.result-icon{font-size:30px;margin-bottom:8px}.result h3{margin:0 0 6px;color:var(--text)}.result p{margin:0;color:var(--muted)}.result .decision{display:flex;align-items:center;gap:9px;margin-bottom:14px}.detail{padding:12px;border:1px solid var(--line);border-radius:8px;background:#0d1525;margin-top:11px;font-size:12px}.scenario-list{display:grid;gap:9px}.scenario{border:1px solid var(--line);border-radius:9px;background:#10182a;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}.scenario b{display:block;font-size:12px}.scenario small{color:var(--muted);font-size:11px}.toolbar{display:flex;gap:8px;align-items:center}.filter{background:#10182a;border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--text)}.empty{color:var(--muted);padding:23px;text-align:center}.toast{position:fixed;right:22px;bottom:22px;background:#17243a;border:1px solid #3b526d;border-radius:10px;padding:12px 16px;box-shadow:0 12px 35px #0008;z-index:3}.loading{opacity:.5;pointer-events:none}.footer-note{font-size:11px;color:#8190a8;margin-top:20px}
+    @media(max-width:950px){.shell{grid-template-columns:72px minmax(0,1fr)}.sidebar{padding:20px 9px}.brand{justify-content:center;padding:0}.brand>div:last-child,.nav-label,.nav button span:last-child,.side-bottom small,.side-bottom .online span:last-child{display:none}.nav button{justify-content:center}.side-bottom{padding:12px 9px}.side-bottom .online{justify-content:center}.content-grid,.sim-layout{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.top-actions{flex-wrap:wrap}}
+    @media(max-width:650px){.shell{grid-template-columns:1fr}.sidebar{position:sticky;top:0;z-index:2;height:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:9px 13px;border-right:0;border-bottom:1px solid var(--line)}.brand{justify-content:flex-start}.brand>div:last-child{display:block}.nav-label,.side-bottom{display:none}.nav{display:flex}.nav button{padding:9px}.nav button span:last-child{display:none}.sidebar>div:nth-child(2){display:flex;align-items:center}.top{align-items:flex-start;flex-direction:column}.metrics{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}main{padding:22px 14px}.pill{display:none}}
+  </style>
+  <style>
+    :root{color-scheme:light;--bg:#f3f5f8;--panel:#fff;--panel2:#f8fafc;--line:#dfe5ed;--muted:#66758b;--text:#172337;--cyan:#2563a6;--green:#168454;--red:#c33445;--amber:#9a6400;--blue:#315fc4}
+    body{background:var(--bg);color:var(--text)}
+    .sidebar{background:#fff;border-right-color:var(--line);box-shadow:1px 0 5px #182b4510}
+    .brand-icon{background:linear-gradient(145deg,#2f75b9,#2853a6);color:white;box-shadow:0 4px 14px #295da622}
+    .nav-label{color:#78869a}.nav button{color:#526176}
+    .nav button:hover,.nav button.active{background:#edf3fa;color:#183957}
+    .side-bottom{background:#f8fafc;border-color:var(--line)}
+    .card{background:#fff;border-color:var(--line);box-shadow:0 2px 8px #182b4508}
+    .metric-icon{background:#edf3fa}
+    .metric-note,th{color:#69788d}
+    td{color:#26364b;border-bottom-color:#edf0f4}
+    .agent-role,.activity-reason,.policy-desc,.scenario small,.footer-note{color:#68778c}
+    .badge.active,.badge.allow{background:#e8f5ee;color:#147344}
+    .badge.denied,.badge.suspended,.badge.revoked{background:#fcebed;color:#b12f3d}
+    .badge.alert{background:#fff3d9;color:#885b00}
+    .policy-row,.scenario{border-color:#e7ebf0}
+    .scenario,.side-bottom{background:#f8fafc}
+    .pill,.button,.filter{background:#fff;border-color:#d7dee8;color:#26364b}
+    .pill{color:#41526a}
+    .button:hover{border-color:#aebed0;background:#f5f8fb}
+    .button.primary{background:#285d9b;border-color:#285d9b;color:#fff}
+    .field label{color:#526176}
+    .field input,.field select{background:#fff;border-color:#ccd5e1;color:#172337}
+    .detail{background:#f8fafc;border-color:#e0e6ee}
+    .toast{background:#fff;border-color:#d4dce7;color:#172337;box-shadow:0 8px 24px #182b451c}
+    .dot{box-shadow:0 0 0 3px #16845418}
+    .auth-gate{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:18px;background:#f3f5f8ee}
+    .auth-gate[hidden]{display:none}
+    .auth-card{width:min(100%,390px);padding:27px;background:#fff;border:1px solid #dfe5ed;border-radius:14px;box-shadow:0 18px 55px #14243a20}
+    .auth-brand{padding:0 0 17px}.auth-card h2{margin:0 0 5px;font-size:20px}.auth-card p{margin:0 0 18px;color:#66758b;font-size:13px}
+    .auth-card form{display:grid;gap:12px}.auth-error{min-height:18px;color:#b12f3d;font-size:12px}
+    #agent-form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:end;margin:0 0 16px}
+    #agent-form input{min-width:0;padding:9px 10px;border:1px solid #ccd5e1;border-radius:8px}
+    .key-reveal{margin:12px 0;padding:13px;background:#fff8e7;border:1px solid #efd594;border-radius:9px;color:#664700;overflow-wrap:anywhere}
+    .key-reveal code{display:block;margin:7px 0;font-family:ui-monospace,monospace}
+    .scenario-card{margin-top:16px}
+    main,.card,.grid>*{min-width:0}
+    @media(max-width:650px){#agent-form{grid-template-columns:1fr}.auth-card{padding:22px}}
+  </style>
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#111116;--panel:#1b1b24;--line:#343340;--muted:#a19daa;--text:#f2eff7;
+      --cyan:#a277ff;--green:#77d6a0;--red:#ff7f79;--amber:#f3be70;--blue:#b9a2ff;
+      --navy:#17151e;--navy-soft:#2a2435;--shadow:0 10px 28px #08070b40
+    }
+    html{min-width:320px;scroll-behavior:smooth}
+    [hidden]{display:none!important}
+    body{background:radial-gradient(ellipse at 72% -18%,#302641 0,transparent 38%),var(--bg);color:var(--text);font-size:13px;letter-spacing:.005em}
+    .shell{grid-template-columns:252px minmax(0,1fr);background:var(--bg)}
+    .sidebar{
+      position:sticky;top:0;height:100vh;min-height:560px;padding:27px 16px 18px;
+      background:linear-gradient(180deg,#24202f,#17151e);border:0;color:#f2eff7;box-shadow:4px 0 18px #08070b50
+    }
+    .brand{padding:0 10px;gap:12px}
+    .brand-icon{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#b99aff,#ff8b82);color:#1b1722;box-shadow:0 5px 20px #a277ff38}
+    .brand b{font-size:14px;letter-spacing:.1em;color:#f7f3ff}
+    .brand small{color:#aaa4b5;font-size:10px;letter-spacing:.02em}
+    .sidebar>div:nth-child(2){margin-top:13px}
+    .nav-label{padding:0 12px;color:#8f899a;font-size:9px;letter-spacing:.16em}
+    .nav{gap:4px;margin-top:10px}
+    .nav a{display:flex;align-items:center;gap:11px;min-height:42px;padding:10px 12px;border-radius:9px;color:#c3becd;font-size:12px;font-weight:550;transition:background .16s,color .16s;text-decoration:none}
+    .nav a:hover,.nav a.active{background:#a277ff1a;color:#f7f3ff}
+    .nav a.active{box-shadow:inset 3px 0 #a277ff}
+    .nav-icon{color:#b69aef;font-size:16px}
+    .nav a.active .nav-icon{color:#c3aaff}
+    .side-bottom{padding:13px 12px;background:#ffffff0b;border-color:#ffffff18;border-radius:10px}
+    .online{font-size:11px;color:#eeeaf5}
+    .side-bottom small{color:#aaa4b5;font-size:10px}
+    .dot{flex:0 0 8px}
+    .dot.checking{background:var(--amber);box-shadow:0 0 0 3px #f3be701a}
+    .dot.offline{background:var(--red);box-shadow:0 0 0 3px #ff7f791a}
+    main{max-width:1640px;padding:32px clamp(22px,3.8vw,60px) 48px}
+    .top{align-items:center;margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+    .eyebrow{color:#b99aff;font-size:9px;letter-spacing:.17em}
+    .top h1{margin:6px 0 5px;font-size:28px;line-height:1.2;letter-spacing:-.045em;font-weight:700}
+    .subtitle{color:#a19daa;font-size:12px}
+    .top-actions{gap:9px}
+    .pill,.button,.filter{border-color:#3a3946;background:#20202a;color:#e3dfeb;box-shadow:0 1px 2px #08070b40}
+    .pill{padding:8px 11px;font-size:11px}
+    .button{border-radius:8px;padding:9px 12px;font-size:11px;font-weight:600;transition:all .16s ease}
+    .button:hover{border-color:#8b70c3;background:#292632;transform:translateY(-1px)}
+    .button.primary{background:#a277ff;border-color:#a277ff;color:#18131f;box-shadow:0 3px 14px #a277ff35}
+    .button.primary:hover{background:#b596ff;border-color:#b596ff}
+    .button:focus-visible,.nav a:focus-visible,.field input:focus-visible,.field select:focus-visible,.filter:focus-visible{outline:3px solid #a277ff77;outline-offset:2px}
+    .grid{gap:16px}
+    .metrics{gap:14px;margin-bottom:17px}
+    .card{padding:19px;background:linear-gradient(150deg,#20202a,#1a1a22);border-color:var(--line);border-radius:11px;box-shadow:var(--shadow)}
+    .metrics .card{position:relative;min-height:132px;padding:17px 18px;overflow:hidden}
+    .metrics .card:after{position:absolute;right:-18px;bottom:-38px;width:92px;height:92px;border-radius:50%;background:#2b2636;content:""}
+    .metric-head{position:relative;z-index:1;color:#bbb5c5;font-size:11px;font-weight:550}
+    .metric-icon{width:31px;height:31px;border-radius:9px;background:#302a3d;color:#c1a8ff;font-size:14px}
+    .metric-value{position:relative;z-index:1;margin:13px 0 1px;font-size:28px;font-weight:700;letter-spacing:-.045em;color:#f4f0fa}
+    .metric-note{position:relative;z-index:1;color:#a19daa;font-size:10px}
+    .content-grid{grid-template-columns:minmax(0,1.58fr) minmax(280px,.88fr);gap:16px}
+    .overview-insights{grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:16px;margin:0 0 16px}
+    .trend-list{display:grid;gap:8px}
+    .trend-row{display:grid;grid-template-columns:44px minmax(0,1fr) 32px;align-items:center;gap:10px;color:#aaa4b5;font-size:10px}
+    .trend-row b{text-align:right;color:#e3dfeb;font-size:10px}
+    .trend-progress{width:100%;height:8px;border:0;border-radius:20px;overflow:hidden;background:#383542;accent-color:#a277ff}
+    .trend-progress::-webkit-progress-bar{border-radius:20px;background:#383542}
+    .trend-progress::-webkit-progress-value{border-radius:20px;background:#a277ff}
+    .trend-progress::-moz-progress-bar{border-radius:20px;background:#a277ff}
+    .posture-overview{display:grid;gap:10px;margin-bottom:12px}
+    .posture-overview-row{display:flex;align-items:flex-start;gap:9px;color:#c2bdcb;font-size:10px;line-height:1.45}
+    .posture-overview-row .status-mark{flex:0 0 18px}
+    .section-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:3px 0 18px}
+    .section-intro h2{margin:4px 0 5px;color:#f0ecf7;font-size:23px;letter-spacing:-.04em}
+    .section-intro p{margin:0;color:#a19daa;font-size:11px}
+    .policy-notice{display:flex;gap:12px;align-items:baseline;padding:14px 16px;margin-bottom:15px;border:1px solid #55436e;border-left:3px solid #a277ff;border-radius:8px;background:#282331;color:#d9d2e3;font-size:11px}
+    .policy-notice b{white-space:nowrap;color:#c3aaff}
+    .policy-inventory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .policy-entry{padding:16px;background:#1d1c25;border:1px solid #343340;border-radius:10px;box-shadow:var(--shadow)}
+    .policy-entry-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+    .policy-entry h3{margin:0;color:#eeeaf5;font:600 11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+    .policy-entry>p{margin:10px 0 12px;color:#b0aaba;font-size:11px;line-height:1.5}
+    .policy-scope{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .policy-scope div{min-width:0;padding:9px;background:#25232e;border-radius:7px}
+    .policy-scope small{display:block;margin-bottom:5px;color:#a19daa;font-size:9px;text-transform:uppercase;letter-spacing:.08em}
+    .policy-scope span{display:block;overflow-wrap:anywhere;color:#d3cedb;font-size:10px;line-height:1.45}
+    .policy-conditions{margin-top:9px;padding:9px 10px;border:1px dashed #4a4654;border-radius:7px;color:#b8b2c2;font:10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+    .posture-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:15px}
+    .posture-metrics .card{min-height:110px}
+    .posture-metrics .metric-value{font-size:25px}
+    .posture-metrics .posture-word{font-size:17px;text-transform:capitalize}
+    .posture-list{display:grid;gap:0}
+    .posture-check{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:start;gap:10px;padding:13px 2px;border-bottom:1px solid #343340}
+    .posture-check:last-child{border-bottom:0}
+    .status-mark{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-weight:700}
+    .status-mark.pass{background:#243a31;color:#83dfac}
+    .status-mark.attention{background:#423523;color:#f3c477}
+    .posture-check h3{margin:0 0 4px;color:#e9e5f0;font-size:11px}
+    .posture-check p{margin:0;color:#b0aaba;font-size:10px;line-height:1.5}
+    .security-boundary{margin-top:15px;padding:14px 16px;border:1px solid #654047;border-radius:9px;background:#302329;color:#e6c6c7;font-size:11px}
+    .security-boundary b{color:#ff9790}
+    .security-boundary p{margin:5px 0 0;line-height:1.6}
+    .audit-search{width:min(230px,40vw)}
+    .audit-count{margin:0 0 9px;color:#a19daa;font-size:10px}
+    .section-head{margin-bottom:13px}
+    .section-head h2{font-size:13px;letter-spacing:-.01em;font-weight:700;color:#eeeaf5}
+    .section-head p{margin-top:4px;color:#a19daa;font-size:10px}
+    .table-wrap{border-radius:8px}
+    table{font-size:11px}
+    th{padding:10px 9px;border-bottom-color:#343340;color:#a19daa;font-size:9px;letter-spacing:.1em}
+    td{padding:12px 9px;border-bottom-color:#2d2c37;color:#d1ccda}
+    tbody tr:hover{background:#24232d}
+    .agent-name{font-size:11px;font-weight:650;color:#eeeaf5}
+    .agent-role{font-size:10px;color:#aaa4b5}
+    .mono{font-size:10px}
+    .badge{padding:4px 8px;font-size:9px;letter-spacing:.055em}
+    .badge.active,.badge.allow{background:#243a31;color:#83dfac}
+    .badge.denied,.badge.suspended,.badge.revoked{background:#45292d;color:#ff9690}
+    .badge.alert{background:#423523;color:#f3c477}
+    .activity td{padding-top:12px;padding-bottom:12px}
+    .activity-reason{color:#b7b1c0}
+    .policy-row{padding:12px 0;border-bottom-color:#343340}
+    .policy-name{color:#e7e2ef;font-size:11px}
+    .policy-desc{color:#a19daa;font-size:10px}
+    .quick-actions{gap:7px}
+    .quick-actions .button{background:#25242e}
+    .view{animation:view-in .2s ease-out}
+    @keyframes view-in{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+    .sim-layout{gap:16px}
+    .field{gap:6px}
+    .field label{color:#c0bac9;font-size:10px;font-weight:600}
+    .field input,.field select{min-height:38px;border-color:#3c3a47;border-radius:7px;background:#15151c;color:#eeeaf5;font-size:11px}
+    .field input:focus,.field select:focus{border-color:#a277ff;box-shadow:0 0 0 3px #a277ff24}
+    .form-foot{margin-top:19px}
+    .form-foot .subtitle{font-size:10px}
+    .result{min-height:190px}
+    .result-icon{color:#b99aff}
+    .result h3{font-size:14px}
+    .result p{font-size:11px}
+    .detail{padding:12px;background:#25232e;border-color:#3d3947;color:#d3cedb;font-size:11px}
+    .scenario{padding:13px;border-color:#3b3945;border-radius:8px;background:#1d1c25}
+    .scenario b{color:#e9e5f0;font-size:11px}
+    .scenario small{font-size:10px}
+    .toolbar{gap:8px}
+    .filter{font-size:10px}
+    .empty{color:#aaa4b5;font-size:11px}
+    .footer-note{margin-top:18px;color:#a19daa;font-size:10px;line-height:1.6}
+    .toast{background:#292633;border:1px solid #54466e;border-radius:9px;color:#f2eff7;font-size:12px;box-shadow:0 12px 32px #08070b70}
+    .auth-gate{background:#0b0a10dc;backdrop-filter:blur(7px)}
+    .auth-card{padding:30px;background:#1e1d26;border-color:#3a3946;border-radius:12px;box-shadow:0 24px 70px #08070b80}
+    .auth-brand{padding-bottom:22px}
+    .auth-card h2{font-size:19px;letter-spacing:-.025em;color:#f2eff7}
+    .auth-card p{color:#aaa4b5;font-size:12px;line-height:1.6}
+    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;margin-bottom:19px;border:1px solid #343340;border-radius:9px;background:#17171e}
+    .auth-tabs button{padding:8px;border:0;border-radius:6px;background:transparent;color:#aaa4b5;font-size:11px}
+    .auth-tabs button.active{background:#302a3d;color:#ddceff}
+    .auth-panel[hidden]{display:none}
+    .auth-panel form{display:grid;gap:11px}
+    .auth-panel .field input{width:100%;padding:10px 11px}
+    .auth-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:12px 0 0!important;font-size:11px!important}
+    .auth-links button{padding:0;border:0;background:transparent;color:#c3aaff;font-size:11px}
+    .auth-links button:hover{text-decoration:underline}
+    .auth-links a,.auth-error a{color:#c3aaff}
+    .auth-error{min-height:18px;margin-top:8px;color:#ff9790;font-size:11px}
+    .auth-success{color:#83dfac}
+    .auth-warning{color:#f3c477}
+    .auth-note{margin-top:10px!important;color:#aaa4b5!important;font-size:10px!important}
+    #agent-form{gap:10px;padding:15px;margin:0 0 14px;border:1px solid #36343f;border-radius:9px;background:#181820}
+    #agent-form input{min-height:37px;border-color:#3c3a47;background:#15151c;color:#eeeaf5;font-size:11px}
+    .key-reveal{border-color:#765d39;background:#312a25;color:#f3d9a5;border-radius:8px;font-size:11px}
+    .key-reveal code{color:#ffe7b0}
+    @media(max-width:1050px){
+      .shell{grid-template-columns:76px minmax(0,1fr)}
+      .sidebar{padding:22px 9px 16px}
+      .brand{justify-content:center;padding:0}
+      .brand>div:last-child,.nav-label,.nav a span:last-child,.side-bottom small,.side-bottom .online span:last-child{display:none}
+      .nav a{justify-content:center}
+      .side-bottom{padding:12px 9px}
+      .side-bottom .online{justify-content:center}
+      .content-grid,.overview-insights{grid-template-columns:minmax(0,1fr)}
+      .policy-inventory{grid-template-columns:minmax(0,1fr)}
+    }
+    @media(max-width:700px){
+      .shell{grid-template-columns:minmax(0,1fr)}
+      .sidebar{position:sticky;z-index:5;height:auto;min-height:0;flex-direction:row;align-items:center;justify-content:space-between;padding:9px 13px;border-bottom:1px solid #ffffff16}
+      .brand{justify-content:flex-start;padding:0}
+      .brand>div:last-child{display:block}
+      .sidebar>div:nth-child(2){display:flex;align-items:center;min-width:0;flex:1;margin:0}
+      .nav{display:flex;gap:2px;margin:0;overflow:visible}
+      .nav a{flex:0 0 auto}
+      .nav a{min-height:38px;padding:8px 9px}
+      .nav-label,.side-bottom{display:none}
+      .nav a span:last-child{display:none}
+      .nav-icon{width:auto}
+      main{padding:22px 15px 34px}
+      .top{align-items:flex-start;flex-direction:column;gap:13px;margin-bottom:18px;padding-bottom:16px}
+      .top h1{font-size:24px}
+      .top-actions{width:100%;flex-wrap:wrap}
+      .pill{display:flex}
+      .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .metrics .card{min-height:118px;padding:14px}
+      .metric-value{font-size:25px}
+      .form-grid{grid-template-columns:1fr}
+      .field.full{grid-column:auto}
+      #agent-form{grid-template-columns:1fr}
+      .auth-card{padding:23px}
+      .toolbar{flex-wrap:wrap}
+      .posture-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+    }
+    @media(max-width:420px){
+      .sidebar{padding-left:9px;padding-right:9px}
+      .brand{gap:8px}
+      .brand-icon{width:34px;height:34px}
+      .brand b{font-size:12px}
+      .brand small{font-size:9px}
+      .nav a{padding:8px 7px}
+      .nav a span:last-child{display:none}
+      .top-actions{gap:6px}
+      .pill,.button{font-size:10px}
+      .card{padding:15px}
+      .metrics .card{padding:12px}
+      .metric-head{font-size:10px}
+      .metric-icon{width:27px;height:27px}
+      .posture-metrics{grid-template-columns:1fr}
+      .policy-scope{grid-template-columns:1fr}
+      .policy-notice{align-items:flex-start;flex-direction:column;gap:4px}
+      .audit-search{width:100%}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+  <style>
+    :root{
+      color-scheme:light;
+      --bg:#f4f7f5;--panel:#fff;--panel2:#f8faf9;--line:#dce5df;
+      --muted:#52645d;--text:#1e2c26;--cyan:#147a68;--green:#16774f;
+      --red:#b42332;--amber:#8c5a00;--blue:#285d50;--accent:#147a68;
+      --accent-soft:#e8f4ef;--shadow:0 8px 24px #1d392b0d
+    }
+    body{background:var(--bg);color:var(--text);font-size:15px;letter-spacing:0}
+    .sidebar{background:#fff;border-right:1px solid var(--line);box-shadow:2px 0 12px #20352a08;color:var(--text)}
+    .brand-icon{background:linear-gradient(145deg,#208b74,#116554);color:#fff;box-shadow:0 5px 16px #147a6826}
+    .brand b,.sidebar .brand b{color:var(--text);font-size:15px;letter-spacing:.08em}
+    .brand small,.sidebar .brand small{color:var(--muted);font-size:12px}
+    .nav-label{color:#66776f;font-size:11px;letter-spacing:.12em}
+    .nav a{color:#42554d;font-size:14px}
+    .nav a:hover,.nav a.active{background:var(--accent-soft);color:#145c4e}
+    .nav a.active{box-shadow:inset 3px 0 var(--accent)}
+    .nav-icon{color:#60756b}
+    .nav a.active .nav-icon{color:var(--accent)}
+    .side-bottom{background:#f8faf9;border-color:var(--line)}
+    .online{color:var(--text);font-size:13px}
+    .side-bottom small{color:var(--muted);font-size:12px}
+    main{max-width:1640px}
+    .eyebrow{color:var(--accent);font-size:11px;letter-spacing:.14em}
+    .top h1{font-size:29px;letter-spacing:-.035em;color:var(--text)}
+    .subtitle{color:var(--muted);font-size:14px}
+    .top{border-bottom-color:var(--line)}
+    .pill,.button,.filter{border-color:var(--line);background:#fff;color:var(--text);box-shadow:0 1px 2px #20352a08}
+    .pill{font-size:13px;color:#40534b}
+    .button{font-size:13px;font-weight:600}
+    .button.small{font-size:12px}
+    .button:hover{border-color:#a9c5b8;background:#f3f8f5;transform:translateY(-1px)}
+    .button.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 12px #147a6824}
+    .button.primary:hover{background:#0f6657;border-color:#0f6657}
+    .button:focus-visible,.nav a:focus-visible,.field input:focus-visible,.field select:focus-visible,.filter:focus-visible{outline:3px solid #147a6840;outline-offset:2px}
+    .grid{gap:16px}
+    .metrics{gap:14px}
+    .card{padding:20px;background:#fff;border-color:var(--line);border-radius:12px;box-shadow:var(--shadow)}
+    .metrics .card{min-height:136px;padding:18px}
+    .metrics .card:after{background:#edf6f1}
+    .metric-head{color:var(--muted);font-size:13px;font-weight:600}
+    .metric-icon{width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent)}
+    .metric-value{font-size:30px;color:var(--text)}
+    .metric-note{color:var(--muted);font-size:12px}
+    .section-head h2{color:var(--text);font-size:17px}
+    .section-head p{color:var(--muted);font-size:13px}
+    .section-intro h2{color:var(--text);font-size:24px}
+    .section-intro p{color:var(--muted);font-size:14px}
+    .trend-row,.trend-row b{color:var(--muted);font-size:12px}
+    .trend-progress,.trend-progress::-webkit-progress-bar{background:#e5eee9;accent-color:var(--accent)}
+    .trend-progress::-webkit-progress-value,.trend-progress::-moz-progress-bar{background:var(--accent)}
+    .posture-overview-row{color:var(--text);font-size:13px}
+    .policy-notice{border-color:#c5ded2;border-left-color:var(--accent);background:#eff7f2;color:#304b40;font-size:13px}
+    .policy-notice b{color:#145c4e}
+    .policy-entry{background:#fff;border-color:var(--line);box-shadow:var(--shadow)}
+    .policy-entry h3{color:var(--text);font-size:13px}
+    .policy-entry>p{color:var(--muted);font-size:13px}
+    .policy-scope div{background:#f5f8f6}
+    .policy-scope small{color:#64756c;font-size:11px}
+    .policy-scope span{color:#34463e;font-size:13px}
+    .policy-conditions{border-color:#cbd9d1;color:#52645d;font-size:12px}
+    .posture-check{border-bottom-color:var(--line)}
+    .posture-check h3{color:var(--text);font-size:14px}
+    .posture-check p{color:var(--muted);font-size:13px}
+    .status-mark.pass{background:#e5f4eb;color:#16774f}
+    .status-mark.attention{background:#fff3dc;color:#8c5a00}
+    .security-boundary{border-color:#eed6bc;background:#fff8ef;color:#624a31;font-size:13px}
+    .security-boundary b{color:#9a4f20}
+    .audit-count{color:var(--muted);font-size:12px}
+    table{font-size:13px}
+    th{border-bottom-color:var(--line);color:#5d6e65;font-size:11px}
+    td{border-bottom-color:#edf1ee;color:#293a32;font-size:13px}
+    tbody tr:hover{background:#f5f8f6}
+    .agent-name{color:var(--text);font-size:13px}
+    .agent-role,.activity-reason,.policy-desc{color:var(--muted);font-size:12px}
+    .mono{font-size:12px}
+    .badge{padding:5px 9px;font-size:11px}
+    .badge.active,.badge.allow{background:#e5f4eb;color:#176b49}
+    .badge.denied,.badge.suspended,.badge.revoked{background:#fbeaec;color:#a52a38}
+    .badge.alert{background:#fff3dc;color:#805400}
+    .policy-row{border-bottom-color:var(--line)}
+    .policy-name{color:var(--text);font-size:13px}
+    .quick-actions .button,.scenario{background:#fff}
+    .view{animation:view-in .2s ease-out}
+    .field label{color:#40534b;font-size:13px;font-weight:600}
+    .field input,.field select{min-height:42px;border-color:#cbd8d0;border-radius:8px;background:#fff;color:var(--text);font-size:14px}
+    .field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #147a681c}
+    .form-foot .subtitle{font-size:13px}
+    .result{color:var(--muted)}
+    .result-icon{color:var(--accent)}
+    .result h3{color:var(--text);font-size:17px}
+    .result p,.detail{font-size:13px}
+    .detail{background:#f7faf8;border-color:var(--line);color:#34463e}
+    .scenario{border-color:var(--line);border-radius:9px}
+    .scenario b{color:var(--text);font-size:14px}
+    .scenario small{color:var(--muted);font-size:12px}
+    .filter{font-size:13px}
+    .empty{color:var(--muted);font-size:13px}
+    .footer-note{margin-top:20px;color:var(--muted);font-size:12px}
+    .toast{background:#fff;border-color:var(--line);color:var(--text);box-shadow:0 8px 24px #20352a20;font-size:13px}
+    .auth-gate{background:#f4f7f5e8;backdrop-filter:blur(6px)}
+    .auth-card{padding:30px;background:#fff;border-color:var(--line);border-radius:14px;box-shadow:0 18px 55px #20352a20}
+    .auth-card h2{color:var(--text);font-size:22px}
+    .auth-card p{color:var(--muted);font-size:14px}
+    .auth-tabs{border-color:var(--line);background:#f5f8f6}
+    .auth-tabs button{color:#52645d;font-size:13px}
+    .auth-tabs button.active{background:#e3f1ea;color:#145c4e}
+    .auth-links,.auth-links button{font-size:12px!important}
+    .auth-links button,.auth-links a,.auth-error a{color:#126a59}
+    .auth-error{color:#a52a38;font-size:13px}
+    .auth-success{color:#176b49}
+    .auth-warning{color:#805400}
+    .auth-note{color:var(--muted)!important;font-size:12px!important}
+    #agent-form{border-color:var(--line);background:#f7faf8}
+    #agent-form input{border-color:#cbd8d0;background:#fff;color:var(--text);font-size:13px}
+    .key-reveal{border-color:#e8d39e;background:#fff8e7;color:#664700;font-size:13px}
+    .key-reveal code{color:#503d12}
+    .icon{display:inline-block;width:18px;height:18px;flex:0 0 auto;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .metric-icon .icon{width:19px;height:19px}
+    .nav-icon .icon{width:18px;height:18px}
+    .status-mark .icon{width:14px;height:14px}
+    @media(max-width:700px){
+      .top h1{font-size:25px}
+      .pill,.button{font-size:12px}
+      .metric-value{font-size:27px}
+      .auth-card{padding:24px}
+    }
+    @media(max-width:420px){
+      .pill,.button{font-size:12px}
+      .card{padding:16px}
+      .metrics .card{padding:13px}
+      .metric-head{font-size:12px}
+      .metric-icon{width:30px;height:30px}
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-gate" id="auth-gate">
+    <div class="auth-card">
+      <div class="brand auth-brand"><div class="brand-icon">S</div><div><b>SENTINEL</b><small>Secure operator sign-in</small></div></div>
+      <div class="auth-tabs" role="tablist" aria-label="Account type"><button class="active" type="button" data-auth-mode="user">User account</button><button type="button" data-auth-mode="admin">Administrator</button></div>
+      <section class="auth-panel" id="user-login-panel">
+        <h2>Sign in to your account</h2><p>Use your email and password. User accounts have read-only access.</p>
+        <form id="user-login-form"><div class="field"><label for="user-email">Email address</label><input id="user-email" type="email" autocomplete="username" required maxlength="254"></div><div class="field"><label for="user-password">Password</label><input id="user-password" type="password" autocomplete="current-password" required maxlength="128"></div><button class="button primary" type="submit">Sign in</button></form>
+        <p class="auth-links"><button type="button" data-auth-panel="forgot">Forgot password?</button><button type="button" data-resend-verification>Resend verification</button><button type="button" data-auth-panel="signup">Create account</button></p>
+      </section>
+      <section class="auth-panel" id="signup-panel" hidden>
+        <h2>Create a user account</h2><p>New accounts are read-only and cannot manage agents or security settings.</p>
+        <form id="signup-form"><div class="field"><label for="signup-name">Full name</label><input id="signup-name" autocomplete="name" required maxlength="120"></div><div class="field"><label for="signup-email">Email address</label><input id="signup-email" type="email" autocomplete="email" required maxlength="254"></div><div class="field"><label for="signup-password">Password</label><input id="signup-password" type="password" autocomplete="new-password" required minlength="12" maxlength="128" aria-describedby="password-guidance"></div><button class="button primary" type="submit">Create account</button></form>
+        <p class="auth-note" id="password-guidance">Use at least 12 characters. Passwords are stored as salted, slow hashes.</p><p class="auth-links"><button type="button" data-auth-panel="login">Back to sign in</button></p>
+      </section>
+      <section class="auth-panel" id="forgot-panel" hidden>
+        <h2>Reset your password</h2><p>We’ll send a time-limited reset link if an account matches that email.</p>
+        <form id="forgot-form"><div class="field"><label for="forgot-email">Email address</label><input id="forgot-email" type="email" autocomplete="email" required maxlength="254"></div><button class="button primary" type="submit">Send reset link</button></form>
+        <p class="auth-links"><button type="button" data-auth-panel="login">Back to sign in</button></p>
+      </section>
+      <section class="auth-panel" id="verify-panel" hidden>
+        <h2>Verify your email address</h2><p>Confirm that you own this email address to activate your user account.</p>
+        <form id="verify-form"><button class="button primary" type="submit">Verify email</button></form>
+        <p class="auth-links"><button type="button" data-auth-panel="login">Back to sign in</button></p>
+      </section>
+      <section class="auth-panel" id="reset-panel" hidden>
+        <h2>Choose a new password</h2><p>Reset links expire after 30 minutes and can only be used once.</p>
+        <form id="reset-form"><div class="field"><label for="reset-password">New password</label><input id="reset-password" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></div><div class="field"><label for="reset-confirm">Confirm new password</label><input id="reset-confirm" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></div><button class="button primary" type="submit">Reset password</button></form>
+        <p class="auth-links"><button type="button" data-auth-panel="login">Back to sign in</button></p>
+      </section>
+      <section class="auth-panel" id="admin-login-panel" hidden>
+        <h2>Administrator sign in</h2><p>Administrator access uses the installation’s separately configured API key. Public signup cannot create administrators.</p>
+        <form id="login-form"><div class="field"><label for="admin-key">Administrator API key</label><input id="admin-key" type="password" autocomplete="current-password" required></div><button class="button primary" type="submit">Sign in securely</button></form>
+      </section>
+      <div class="auth-error" id="auth-message" role="alert" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">S</div><div><b>SENTINEL</b><small>Agent access control</small></div></div>
+      <div>
+        <nav class="nav" aria-label="Security console">
+          <div class="nav-label">Workspace</div>
+          <a href="/overview" data-view="overview" aria-label="Overview" title="Overview"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></span><span>Overview</span></a>
+          <a href="/agents" data-view="agents" aria-label="Agent registry" title="Agent registry"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Agent registry</span></a>
+          <a href="/simulator" data-view="simulator" data-admin-only aria-label="Decision simulator" title="Decision simulator"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-7"/></svg></span><span>Decision simulator</span></a>
+          <div class="nav-label">Governance</div>
+          <a href="/policies" data-view="policies" aria-label="Policy center" title="Policy center"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></span><span>Policy center</span></a>
+          <a href="/security" data-view="security" data-admin-only aria-label="Security posture" title="Security posture"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/><path d="m9 12 2 2 4-4"/></svg></span><span>Security posture</span></a>
+          <a href="/audit" data-view="audit" data-admin-only aria-label="Audit explorer" title="Audit explorer"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="18" rx="2"/><path d="M9 4.5h6M8 10h8M8 14h8M8 18h5"/></svg></span><span>Audit explorer</span></a>
+        </nav>
+      </div>
+      <div class="side-bottom"><div class="online"><i class="dot checking" id="sidebar-health-dot"></i><span id="sidebar-health-label">Checking service health</span></div><small>Secure operator workspace · v0.2</small></div>
+    </aside>
+    <main>
+      <header class="top">
+        <div><div class="eyebrow">Security control plane</div><h1 id="page-title">Authorization overview</h1><p class="subtitle" id="page-subtitle">Monitor agent access and policy decisions in real time.</p></div>
+        <div class="top-actions"><div class="pill" id="health-pill"><i class="dot checking" id="health-dot"></i><span id="health-label">Checking service health</span></div><div class="pill" id="role-label">Signed out</div><button class="button" id="refresh"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2.6L20 12M4 12l2.8 5.6A7 7 0 0 0 18.4 15"/></svg>Refresh data</button><button class="button" id="logout">Sign out</button></div>
+      </header>
+      <section class="view active" id="view-overview">
+        <div class="grid metrics" id="metrics"></div>
+        <div class="grid overview-insights">
+          <div class="card"><div class="section-head"><div><h2>Authorization volume</h2><p>Daily decisions from the latest 500 loaded audit events</p></div><span class="badge" id="trend-total">0 events</span></div><div class="trend-list" id="decision-trend"></div></div>
+          <div class="card" id="overview-posture-card" data-admin-only><div class="section-head"><div><h2>Security posture</h2><p>Configuration checks from this running environment</p></div><span class="badge" id="posture-summary">Review</span></div><div id="overview-posture"></div><button class="button small" data-goto="security">View security controls</button></div>
+        </div>
+        <div class="grid content-grid">
+          <div class="card" data-admin-only>
+            <div class="section-head"><div><h2>Recent authorization activity</h2><p>Latest decisions and security events</p></div><button class="button small" data-goto="audit" data-admin-only>View audit trail</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Decision</th><th>Agent</th><th>Action / resource</th><th>Policy / reason</th><th>Time</th></tr></thead><tbody id="recent-events"></tbody></table></div>
+          </div>
+          <div class="stack">
+            <div class="card" data-admin-only><div class="section-head"><div><h2>Run a scenario</h2><p>See policy enforcement in action</p></div></div><div class="quick-actions">
+              <button class="button small" data-scenario="allowed-read">Allowed read</button><button class="button small" data-scenario="denied-pii">PII blocked</button><button class="button small" data-scenario="delegation">Delegation</button><button class="button small" data-scenario="protected-tool">Protected tool</button><button class="button small" data-scenario="escalation">Escalation test</button>
+            </div></div>
+            <div class="card"><div class="section-head"><div><h2>Active policies</h2><p>Centralized policy configuration</p></div><span class="badge active" id="policy-count">0 policies</span></div><div id="policy-list"></div></div>
+          </div>
+        </div>
+      </section>
+      <section class="view" id="view-simulator" data-admin-only>
+        <div class="grid sim-layout">
+          <div class="card"><div class="section-head"><div><h2>Authorize an agent action</h2><p>Submit a request to the live policy engine</p></div></div>
+            <form id="auth-form"><div class="form-grid">
+              <div class="field full"><label for="agent">Agent identity</label><select id="agent" required></select></div>
+              <div class="field"><label for="action">Requested action</label><select id="action"><option>read</option><option>write</option><option>delete</option><option>invoke</option><option>delegate</option><option>grant</option></select></div>
+              <div class="field"><label for="resource-type">Resource type</label><select id="resource-type"><option>database</option><option>tool</option><option>api</option><option>agent</option><option>file</option></select></div>
+              <div class="field full"><label for="resource">Resource identifier</label><input id="resource" value="database:sales_db" required maxlength="200"></div>
+              <div class="field"><label for="user">Acting user (context)</label><input id="user" placeholder="e.g. customer-123" maxlength="100"></div>
+              <div class="field"><label for="owner">Resource owner (context)</label><input id="owner" placeholder="e.g. customer-123" maxlength="100"></div>
+              <div class="field full"><label for="risk">Risk score <span id="risk-display">0</span> / 100</label><input id="risk" type="range" min="0" max="100" value="0"></div>
+            </div><div class="form-foot"><span class="subtitle">Unmatched requests are denied by default.</span><button class="button primary" id="submit-auth">Evaluate request</button></div></form>
+          </div>
+          <div class="card"><div class="section-head"><div><h2>Decision result</h2><p>Evaluation output from the authorization framework</p></div></div><div class="result" id="decision-result"><div><div class="result-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Ready to evaluate</h3><p>Choose an agent and submit an authorization request.</p></div></div></div>
+        </div>
+        <div class="card scenario-card" data-admin-only><div class="section-head"><div><h2>Try a scenario</h2><p>Preconfigured, repeatable evaluation cases</p></div></div><div class="scenario-list">
+          <div class="scenario"><div><b>Data agent reads sales data</b><small>Expected: allow · pol-data-read</small></div><button class="button small" data-scenario="allowed-read">Run</button></div>
+          <div class="scenario"><div><b>Support agent tries to access PII</b><small>Expected: deny · explicit deny policy</small></div><button class="button small" data-scenario="denied-pii">Run</button></div>
+          <div class="scenario"><div><b>Orchestrator delegates to data agent</b><small>Expected: allow · active target required</small></div><button class="button small" data-scenario="delegation">Run</button></div>
+          <div class="scenario"><div><b>Support agent calls a protected ticket tool</b><small>Expected: allow · tool executes only after authorization</small></div><button class="button small" data-scenario="protected-tool">Run</button></div>
+          <div class="scenario"><div><b>Repeated probing triggers suspension</b><small>Expected: alert and automatic suspension after threshold</small></div><button class="button small" data-scenario="escalation">Run</button></div>
+        </div></div>
+      </section>
+      <section class="view" id="view-agents"><div class="card"><div class="section-head"><div><h2>Registered agents</h2><p>Review identities, create credentials, and suspend access.</p></div><span class="badge active" id="agent-count">0 agents</span></div><form id="agent-form" data-admin-only><div class="field"><label for="new-agent-id">Agent ID</label><input id="new-agent-id" required maxlength="100" pattern="[A-Za-z0-9._:-]+" placeholder="finance-agent-01"></div><div class="field"><label for="new-agent-name">Display name</label><input id="new-agent-name" required maxlength="200" placeholder="Finance assistant"></div><div class="field"><label for="new-agent-role">Role</label><input id="new-agent-role" required maxlength="100" pattern="[A-Za-z0-9_-]+" placeholder="finance_agent"></div><button class="button primary" type="submit">Register agent</button></form><div id="key-reveal" class="key-reveal" hidden></div><div class="table-wrap"><table><thead><tr><th>Agent</th><th>Agent ID</th><th>Role</th><th>Status</th><th data-admin-only>Access</th></tr></thead><tbody id="agents-table"></tbody></table></div></div></section>
+      <section class="view" id="view-policies"><div class="section-intro"><div><div class="eyebrow">Governance</div><h2>Policy center</h2><p>Review the active policy bundle and its enforcement scope.</p></div><span class="badge" id="policy-inventory-count">0 policies</span></div><div class="policy-notice"><b>Enforcement model</b><span>Explicit deny takes precedence. Requests without a matching allow are denied by default.</span></div><div class="policy-inventory" id="policy-inventory"></div></section>
+      <section class="view" id="view-security" data-admin-only><div class="section-intro"><div><div class="eyebrow">Governance</div><h2>Security posture</h2><p>Runtime configuration checks and explicit operational gaps.</p></div><span class="badge" id="environment-badge">Environment</span></div><div class="grid posture-metrics"><div class="card"><div class="metric-head">Controls passing</div><div class="metric-value" id="posture-passing">—</div><div class="metric-note">Verified from current configuration</div></div><div class="card"><div class="metric-head">Needs attention</div><div class="metric-value" id="posture-attention">—</div><div class="metric-note">Review before production rollout</div></div><div class="card"><div class="metric-head">Database engine</div><div class="metric-value posture-word" id="database-engine">—</div><div class="metric-note">Configured persistence backend</div></div></div><div class="card"><div class="section-head"><div><h2>Control checks</h2><p>Passing checks and gaps are based on the running application, not a compliance certification.</p></div></div><div class="posture-list" id="posture-list"></div></div><div class="security-boundary"><b>Production boundary</b><p>This console is a self-hosted baseline. SSO/MFA, independent audit immutability, backup verification, monitoring, and an organization-specific security review remain deployment responsibilities.</p></div></section>
+      <section class="view" id="view-audit" data-admin-only><div class="card"><div class="section-head"><div><h2>Audit explorer</h2><p>Search and export persisted authorization events.</p></div><div class="toolbar"><select class="filter" id="audit-filter"><option value="all">All events</option><option value="allow">Allowed</option><option value="deny">Denied</option><option value="security_alert">Security alerts</option></select><input class="filter audit-search" id="audit-search" type="search" placeholder="Search agent, resource, policy…" aria-label="Search audit events"><button class="button small" id="export-audit" type="button">Export CSV</button><button class="button small" id="audit-refresh" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2.6L20 12M4 12l2.8 5.6A7 7 0 0 0 18.4 15"/></svg>Refresh</button></div></div><p class="audit-count" id="audit-count">Showing 0 events</p><div class="table-wrap"><table class="activity"><thead><tr><th>Decision</th><th>Agent / role</th><th>Action / resource</th><th>Policy / reason</th><th>Context</th><th>Time</th></tr></thead><tbody id="audit-table"></tbody></table></div></div></section>
+      <p class="footer-note">Sentinel is a self-hosted authorization baseline, not a compliance certification. Review the Security Posture page and complete organization-specific threat modeling, deployment hardening, and recovery testing before production use.</p>
+    </main>
+  </div>
+  <div id="toast" hidden class="toast"></div>
+  <script>
+    const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+    const pageInfo={overview:["Authorization overview","Monitor agent access and policy decisions in real time."],agents:["Agent registry","Review registered identities, roles, and enforcement status."],simulator:["Decision simulator","Test requests against the live centralized policy engine."],policies:["Policy center","Review the active policy bundle, scope, and guardrails."],security:["Security posture","Review security controls and operational gaps for this environment."],audit:["Audit explorer","Search, investigate, and export persisted authorization events."]};
+    const pageRoutes={overview:"/overview",agents:"/agents",simulator:"/simulator",policies:"/policies",security:"/security",audit:"/audit"};
+    let snapshot=null, auditEvents=[], toastTimer;
+    let currentRole=sessionStorage.getItem("sentinel_admin_key")?"admin":sessionStorage.getItem("sentinel_user_token")?"viewer":"";
+    const isAdmin=()=>currentRole==="admin";
+    function setAccessRole(role){currentRole=role;sessionStorage.setItem("sentinel_role",role);$("#role-label").textContent=role==="admin"?"Authenticated administrator":role==="viewer"?"Read-only user":"Signed out";$$("[data-admin-only]").forEach(el=>{el.hidden=role!=="admin"});if(role!=="admin"&&["simulator","security","audit"].includes(currentView()))showView("overview",true)}
+    function setAuthenticated(role,credential){sessionStorage.removeItem("sentinel_admin_key");sessionStorage.removeItem("sentinel_user_token");if(role==="admin")sessionStorage.setItem("sentinel_admin_key",credential);else sessionStorage.setItem("sentinel_user_token",credential);setAccessRole(role);$("#auth-gate").hidden=true;refresh()}
+    function showAuthPanel(name){const admin=name==="admin";const panelId=admin?"admin-login-panel":name==="login"?"user-login-panel":`${name}-panel`;$$(".auth-tabs button").forEach(button=>button.classList.toggle("active",button.dataset.authMode===(admin?"admin":"user")));$$(".auth-panel").forEach(panel=>panel.hidden=panel.id!==panelId);$("#auth-message").textContent="";$("#auth-message").className="auth-error"}
+    function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+    function time(v){if(!v)return"—";return new Date(v).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"})}
+    function badge(e){const text=e.event_type==="security_alert"?"ALERT":e.allowed?"ALLOW":"DENY";const cls=e.event_type==="security_alert"?"alert":e.allowed?"allow":"denied";return `<span class="badge ${cls}">${text}</span>`}
+    function toast(msg){const el=$("#toast");el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,2800)}
+    async function updateServiceHealth(){try{const response=await fetch("/healthz",{cache:"no-store"});if(!response.ok)throw new Error(`Health check failed (${response.status})`);const data=await response.json();if(data.status!=="ok")throw new Error("Health check returned an unhealthy status");$("#health-label").textContent="Service healthy";$("#sidebar-health-label").textContent="Service healthy";$("#health-dot").className="dot";$("#sidebar-health-dot").className="dot"}catch(error){$("#health-label").textContent="Service unavailable";$("#sidebar-health-label").textContent="Service unavailable";$("#health-dot").className="dot offline";$("#sidebar-health-dot").className="dot offline"}}
+    async function api(url,options={}){const headers={"Content-Type":"application/json",...(options.headers||{})};const credential=sessionStorage.getItem("sentinel_admin_key")||sessionStorage.getItem("sentinel_user_token");if(credential&&!headers.Authorization)headers.Authorization=`Bearer ${credential}`;const r=await fetch(url,{...options,headers});const sessionExpired=r.status===401&&url!=="/api/login"&&url!=="/api/auth/login";if(sessionExpired){sessionStorage.removeItem("sentinel_admin_key");sessionStorage.removeItem("sentinel_user_token");sessionStorage.removeItem("sentinel_role");setAccessRole("");$("#auth-gate").hidden=false;showAuthPanel("login");$("#auth-message").textContent="Your session expired. Sign in again to continue."}if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(sessionExpired?"Your session expired. Sign in again to continue.":d.detail||`Request failed (${r.status})`)}return r.json()}
+    const iconPaths={activity:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',check:'<path d="m5 12 4 4L19 6"/>',checkCircle:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',ban:'<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',alert:'<path d="M10.3 3.9 2.5 17.4A2 2 0 0 0 4.2 20h15.6a2 2 0 0 0 1.7-2.6L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/>'};
+    function icon(name){return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${iconPaths[name]||""}</svg>`}
+    function renderMetrics(m){const rate=m.total_decisions?Math.round(m.allowed*100/m.total_decisions):0;const cards=[["Authorization decisions",m.total_decisions,"Persisted decision history","activity"],["Allow rate",`${rate}%`,`${m.allowed} policy-approved requests`,"checkCircle"],["Denied requests",m.denied,"Blocked by policy evaluation","ban"],["Active agents",m.active_agents,`${m.alerts} security alerts recorded`,"users"]];$("#metrics").innerHTML=cards.map(([t,n,d,i])=>`<div class="card"><div class="metric-head"><span>${t}</span><span class="metric-icon">${icon(i)}</span></div><div class="metric-value">${n}</div><div class="metric-note">${d}</div></div>`).join("")}
+    function renderEvents(events,target,full=false){if(!events.length){const message=full?"No events match these filters.":currentRole==="viewer"?"Authorization activity is restricted to administrators.":"No authorization events yet. Run a scenario to populate the activity feed.";target.innerHTML=`<tr><td colspan="${full?6:5}" class="empty">${message}</td></tr>`;return}target.innerHTML=events.map(e=>`<tr><td>${badge(e)}</td><td><div class="agent-name">${escapeHtml(e.agent_id)}</div><div class="agent-role">${escapeHtml(e.role)}</div></td><td><div>${escapeHtml(e.action)}</div><div class="agent-role mono">${escapeHtml(e.resource_id)}</div></td><td><div class="activity-reason" title="${escapeHtml(e.reason)}">${escapeHtml(e.matched_policy_id||e.reason)}</div></td>${full?`<td class="agent-role">${escapeHtml(e.context?.user_id||"—")}<br><span class="mono" title="${escapeHtml(e.request_id)}">${escapeHtml(e.request_id?.slice(0,8)||"")}</span></td>`:""}<td class="agent-role">${full&&e.timestamp?new Date(e.timestamp).toLocaleString([],{dateStyle:"medium",timeStyle:"short"}):time(e.timestamp)}</td></tr>`).join("")}
+    function renderAgents(agents){$("#view-agents .section-head p").textContent=isAdmin()?"Review identities, create credentials, and suspend access.":"Read-only view of registered agent identities.";const rows=agents.map(a=>`<tr><td><div class="agent-name">${escapeHtml(a.name)}</div></td><td class="mono">${escapeHtml(a.agent_id)}</td><td>${escapeHtml(a.role)}</td><td><span class="badge ${escapeHtml(a.status)}">${escapeHtml(a.status.toUpperCase())}</span></td>${isAdmin()?`<td data-admin-only>${a.status==="active"?`<button class="button small suspend-agent" data-agent="${escapeHtml(a.agent_id)}">Suspend</button>`:a.status==="suspended"?`<button class="button small reactivate-agent" data-agent="${escapeHtml(a.agent_id)}">Reactivate + new key</button>`:"<span class='agent-role'>Revoked</span>"}</td>`:""}</tr>`).join("");$("#agents-table").innerHTML=rows;$("#agent-count").textContent=`${agents.length} agents`;$("#agent").innerHTML=agents.map(a=>`<option value="${escapeHtml(a.agent_id)}">${escapeHtml(a.name)} · ${escapeHtml(a.role)}</option>`).join("");$$(".suspend-agent").forEach(button=>button.addEventListener("click",async()=>{if(!confirm(`Suspend ${button.dataset.agent}?`))return;try{await api(`/api/agents/${encodeURIComponent(button.dataset.agent)}/suspend`,{method:"POST"});await refresh();toast("Agent suspended and API key revoked")}catch(error){toast(error.message)}}));$$(".reactivate-agent").forEach(button=>button.addEventListener("click",async()=>{if(!confirm(`Reactivate ${button.dataset.agent} and rotate its credential?`))return;try{const restored=await api(`/api/agents/${encodeURIComponent(button.dataset.agent)}/reactivate`,{method:"POST"});const reveal=$("#key-reveal");reveal.hidden=false;reveal.innerHTML=`<b>Agent reactivated. Copy its replacement key now.</b><code>${escapeHtml(restored.api_key)}</code><button class="button small copy-agent-key" type="button">Copy key</button>`;$(".copy-agent-key").addEventListener("click",async()=>{await navigator.clipboard.writeText(restored.api_key);toast("Agent key copied")});await refresh()}catch(error){toast(error.message)}}))}
+    function renderPolicies(policies){$("#policy-count").textContent=`${policies.length} policies`;$("#policy-inventory-count").textContent=`${policies.length} policies`;$("#policy-list").innerHTML=policies.slice(0,5).map(p=>`<div class="policy-row"><div><div class="policy-name">${escapeHtml(p.id)}</div><div class="policy-desc">${escapeHtml(p.description)}</div></div><span class="badge ${p.effect==="allow"?"allow":"denied"}">${p.effect.toUpperCase()}</span></div>`).join("");$("#policy-inventory").innerHTML=policies.map(p=>{const conditions=p.conditions&&Object.keys(p.conditions).length?JSON.stringify(p.conditions):"No additional ABAC conditions";return `<article class="policy-entry"><div class="policy-entry-head"><h3>${escapeHtml(p.id)}</h3><span class="badge ${p.effect==="allow"?"allow":"denied"}">${escapeHtml(p.effect.toUpperCase())}</span></div><p>${escapeHtml(p.description)}</p><div class="policy-scope"><div><small>Roles</small><span>${escapeHtml((p.roles||[]).join(", "))}</span></div><div><small>Actions</small><span>${escapeHtml((p.actions||[]).join(", "))}</span></div><div><small>Resources</small><span>${escapeHtml((p.resources||[]).join(", "))}</span></div></div><div class="policy-conditions">${escapeHtml(conditions)}</div></article>`}).join("")}
+    function renderSecurityPosture(posture){const checks=posture.checks;const attention=posture.summary.attention;$("#posture-summary").textContent=attention?`${attention} need attention`:"Controls passing";$("#posture-summary").className=`badge ${attention?"alert":"active"}`;$("#environment-badge").textContent=`${posture.environment} · ${posture.database}`;$("#posture-passing").textContent=posture.summary.passing;$("#posture-attention").textContent=attention;$("#database-engine").textContent=posture.database;$("#posture-list").innerHTML=checks.map(check=>{const status=check.status==="pass"?"pass":"attention";return `<div class="posture-check"><span class="status-mark ${status}">${icon(status==="pass"?"check":"alert")}</span><div><h3>${escapeHtml(check.title)}</h3><p>${escapeHtml(check.detail)}</p></div><span class="badge ${status==="pass"?"allow":"alert"}">${status==="pass"?"PASS":"REVIEW"}</span></div>`}).join("");const preview=checks.filter(check=>check.status!=="pass").slice(0,2);$("#overview-posture").innerHTML=`<div class="posture-overview"><div class="posture-overview-row"><span class="status-mark ${attention?"attention":"pass"}">${icon(attention?"alert":"check")}</span><span>${posture.summary.passing} controls passing · ${attention} need attention</span></div>${preview.map(check=>`<div class="posture-overview-row"><span class="status-mark attention">${icon("alert")}</span><span>${escapeHtml(check.title)}: ${escapeHtml(check.detail)}</span></div>`).join("")}</div>`}
+    function renderDecisionTrend(events){const today=new Date();today.setHours(0,0,0,0);const days=Array.from({length:7},(_,index)=>{const date=new Date(today);date.setDate(today.getDate()-(6-index));const key=`${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;return {key,label:date.toLocaleDateString([],{weekday:"short"}),total:0}});for(const event of events){if(event.event_type!=="authz_decision")continue;const date=new Date(event.timestamp);if(Number.isNaN(date.getTime()))continue;const key=`${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;const day=days.find(item=>item.key===key);if(day)day.total++}const max=Math.max(1,...days.map(day=>day.total));const total=days.reduce((sum,day)=>sum+day.total,0);$("#trend-total").textContent=`${total} decisions`;$("#decision-trend").innerHTML=total?days.map(day=>`<div class="trend-row"><span>${day.label}</span><progress class="trend-progress" max="${max}" value="${day.total}" aria-label="${day.label}: ${day.total} decisions"></progress><b>${day.total}</b></div>`).join(""):`<p class="empty">No authorization events recorded in the last seven days.</p>`}
+    function matchingAuditEvents(){const value=$("#audit-filter").value;const query=$("#audit-search").value.trim().toLowerCase();return auditEvents.filter(event=>{const matchesType=value==="all"||(value==="security_alert"?event.event_type===value:value==="allow"?event.allowed&&event.event_type==="authz_decision":!event.allowed&&event.event_type==="authz_decision");const searchable=[event.agent_id,event.role,event.action,event.resource_id,event.reason,event.matched_policy_id,event.request_id,event.context?.user_id].join(" ").toLowerCase();return matchesType&&(!query||searchable.includes(query))})}
+    function renderAuditFilter(){if(!snapshot)return;const filtered=matchingAuditEvents();$("#audit-count").textContent=`Showing ${filtered.length} of ${auditEvents.length} loaded events`;renderEvents(filtered,$("#audit-table"),true)}
+    function csvCell(value){let text=String(value??"");if(/^[\t\r ]*[=+\-@]/.test(text))text=`'${text}`;return `"${text.replace(/"/g,'""')}"`}
+    function exportAudit(){const rows=matchingAuditEvents();const columns=["timestamp","request_id","event_type","agent_id","role","action","resource_id","allowed","matched_policy_id","reason","user_id"];const output=[columns.map(csvCell).join(","),...rows.map(event=>columns.map(column=>csvCell(column==="user_id"?event.context?.user_id:event[column])).join(","))].join("\r\n");const url=URL.createObjectURL(new Blob([output],{type:"text/csv;charset=utf-8"}));const link=document.createElement("a");link.href=url;link.download=`sentinel-audit-${new Date().toISOString().slice(0,10)}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(url),0)}
+    async function refresh(announce=false){const button=$("#refresh");const label=button.textContent;if(!sessionStorage.getItem("sentinel_admin_key")&&!sessionStorage.getItem("sentinel_user_token")){$("#auth-gate").hidden=false;if(announce)toast("Sign in to refresh dashboard data.");return}button.disabled=true;button.textContent="Refreshing...";try{const [,data,events]=await Promise.all([updateServiceHealth(),api("/api/overview"),isAdmin()?api("/api/audit?limit=500"):Promise.resolve([])]);snapshot=data;auditEvents=events;renderMetrics(data.metrics);renderEvents(data.events.slice(0,9),$("#recent-events"));renderPolicies(data.policies);renderAgents(data.agents);if(isAdmin()){renderSecurityPosture(data.security_posture);renderDecisionTrend(events)}else{$("#trend-total").textContent="Admin only";$("#decision-trend").innerHTML='<p class="empty">Authorization activity details are restricted to administrators.</p>'}renderAuditFilter();$("#auth-gate").hidden=true;if(announce)toast("Dashboard data refreshed.")}catch(e){toast(e.message)}finally{button.disabled=false;button.textContent=label}}
+    function currentView(){const name=location.pathname.slice(1);return Object.prototype.hasOwnProperty.call(pageRoutes,name)?name:"overview"}
+    function showView(name,updateLocation=false){if(!isAdmin()&&["simulator","security","audit"].includes(name))name="overview";$$(".view").forEach(v=>v.classList.toggle("active",v.id===`view-${name}`));$$(".nav a").forEach(link=>{const active=link.dataset.view===name;link.classList.toggle("active",active);if(active)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current")});$("#page-title").textContent=pageInfo[name][0];$("#page-subtitle").textContent=pageInfo[name][1];document.title=`Sentinel | ${pageInfo[name][0]}`;if(updateLocation&&location.pathname!==pageRoutes[name])history.pushState({view:name},"",pageRoutes[name])}
+    function showAccountLinkFromHash(){const params=new URLSearchParams(location.hash.slice(1));const panel=params.has("reset_token")?"reset":params.has("verify_token")?"verify":"";if(!panel)return false;setAccessRole("");$("#auth-gate").hidden=false;showAuthPanel(panel);return true}
+    function showDecision(d){const result=$("#decision-result");result.classList.add("ready");const allowed=d.allowed;result.innerHTML=`<div class="decision">${badge({allowed,event_type:"authz_decision"})}<h3>${allowed?"Request allowed":"Request denied"}</h3></div><p>${escapeHtml(d.reason)}</p><div class="detail"><b>Matched policy</b><br><span class="mono">${escapeHtml(d.matched_policy_id||"default-deny")}</span></div>${d.risk_flags?.length?`<div class="detail"><b>Risk flags</b><br>${d.risk_flags.map(escapeHtml).join(", ")}</div>`:""}${d.tool_output?`<div class="detail"><b>Protected tool result</b><br>${escapeHtml(d.tool_output)}</div>`:""}`}
+    $("#auth-form").addEventListener("submit",async e=>{e.preventDefault();const btn=$("#submit-auth");btn.disabled=true;try{const body={agent_id:$("#agent").value,action:$("#action").value,resource_id:$("#resource").value,resource_type:$("#resource-type").value,user_id:$("#user").value||null,owner_user_id:$("#owner").value||null,risk_score:Number($("#risk").value)};const d=await api("/api/authorize",{method:"POST",body:JSON.stringify(body)});showDecision(d);await refresh()}catch(err){toast(err.message)}finally{btn.disabled=false}});
+    async function runScenario(name){try{document.body.classList.add("loading");const response=await api(`/api/scenarios/${encodeURIComponent(name)}`,{method:"POST"});snapshot=response.overview;auditEvents=snapshot.events;renderMetrics(snapshot.metrics);renderEvents(snapshot.events.slice(0,9),$("#recent-events"));renderPolicies(snapshot.policies);renderAgents(snapshot.agents);renderSecurityPosture(snapshot.security_posture);renderDecisionTrend(auditEvents);renderAuditFilter();if(response.results.length)showDecision(response.results[response.results.length-1]);showView("simulator",true);toast(`Scenario complete: ${name.replaceAll("-"," ")}`)}catch(e){toast(e.message)}finally{document.body.classList.remove("loading")}}
+    window.addEventListener("popstate",()=>showView(currentView()));
+    $$("[data-goto]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.goto,true)));
+    $$("[data-scenario]").forEach(b=>b.addEventListener("click",()=>runScenario(b.dataset.scenario)));
+    $("#refresh").addEventListener("click",()=>refresh(true));$("#audit-refresh").addEventListener("click",()=>refresh(true));$("#audit-filter").addEventListener("change",renderAuditFilter);$("#audit-search").addEventListener("input",renderAuditFilter);$("#export-audit").addEventListener("click",exportAudit);$("#risk").addEventListener("input",()=>$("#risk-display").textContent=$("#risk").value);
+    $$(".auth-tabs button").forEach(button=>button.addEventListener("click",()=>showAuthPanel(button.dataset.authMode==="admin"?"admin":"login")));
+    $$("[data-auth-panel]").forEach(button=>button.addEventListener("click",()=>{if(button.dataset.authPanel==="login"&&location.hash)history.replaceState(null,"",location.pathname);showAuthPanel(button.dataset.authPanel)}));
+    $("#user-login-form").addEventListener("submit",async e=>{e.preventDefault();try{const result=await api("/api/auth/login",{method:"POST",body:JSON.stringify({email:$("#user-email").value,password:$("#user-password").value})});setAuthenticated(result.user.role,result.access_token)}catch(error){$("#auth-message").textContent="Sign-in failed. Check your email and password."}});
+    document.querySelector("[data-resend-verification]").addEventListener("click",async()=>{const email=$("#user-email").value.trim();if(!email){$("#auth-message").textContent="Enter your email address first.";return}try{const result=await api("/api/auth/resend-verification",{method:"POST",body:JSON.stringify({email})});$("#auth-message").className="auth-error auth-success";$("#auth-message").textContent=result.message}catch(error){$("#auth-message").textContent=error.message}});
+    $("#signup-form").addEventListener("submit",async e=>{e.preventDefault();try{const email=$("#signup-email").value;const result=await api("/api/auth/signup",{method:"POST",body:JSON.stringify({display_name:$("#signup-name").value,email,password:$("#signup-password").value})});if(result.verification_required){showAuthPanel("login");$("#user-email").value=email;$("#auth-message").className="auth-error auth-success";$("#auth-message").textContent=result.message}else setAuthenticated(result.user.role,result.access_token)}catch(error){$("#auth-message").textContent=error.message}});
+    $("#verify-form").addEventListener("submit",async e=>{e.preventDefault();try{await api("/api/auth/verify-email",{method:"POST",body:JSON.stringify({token:new URLSearchParams(location.hash.slice(1)).get("verify_token")||""})});history.replaceState(null,"",location.pathname);showAuthPanel("login");$("#auth-message").className="auth-error auth-success";$("#auth-message").textContent="Email verified. You can now sign in."}catch(error){$("#auth-message").textContent=error.message}});
+    $("#forgot-form").addEventListener("submit",async e=>{e.preventDefault();try{const result=await api("/api/auth/forgot-password",{method:"POST",body:JSON.stringify({email:$("#forgot-email").value})});$("#auth-message").className="auth-error auth-success";$("#auth-message").textContent=result.message;if(result.development_reset_url)$("#auth-message").innerHTML=`${escapeHtml(result.message)}<br><a href="${escapeHtml(result.development_reset_url)}">Open development reset link</a>`}catch(error){$("#auth-message").textContent=error.message}});
+    $("#reset-form").addEventListener("submit",async e=>{e.preventDefault();if($("#reset-password").value!==$("#reset-confirm").value){$("#auth-message").textContent="The passwords do not match.";return}try{await api("/api/auth/reset-password",{method:"POST",body:JSON.stringify({token:new URLSearchParams(location.hash.slice(1)).get("reset_token")||"",password:$("#reset-password").value})});history.replaceState(null,"",location.pathname);showAuthPanel("login");$("#auth-message").className="auth-error auth-success";$("#auth-message").textContent="Password updated. Sign in with your new password."}catch(error){$("#auth-message").textContent=error.message}});
+    $("#login-form").addEventListener("submit",async e=>{e.preventDefault();const key=$("#admin-key").value;try{await api("/api/login",{method:"POST",body:JSON.stringify({api_key:key}),headers:{}});$("#admin-key").value="";setAuthenticated("admin",key)}catch(error){$("#auth-message").textContent="Sign-in failed. Check the administrator key."}});
+    $("#logout").addEventListener("click",async()=>{try{if(sessionStorage.getItem("sentinel_user_token"))await api("/api/auth/logout",{method:"POST"})}catch(error){toast(error.message)}finally{sessionStorage.removeItem("sentinel_admin_key");sessionStorage.removeItem("sentinel_user_token");sessionStorage.removeItem("sentinel_role");setAccessRole("");$("#auth-gate").hidden=false;showAuthPanel("login")}});
+    $("#agent-form").addEventListener("submit",async e=>{e.preventDefault();try{const created=await api("/api/agents",{method:"POST",body:JSON.stringify({agent_id:$("#new-agent-id").value,name:$("#new-agent-name").value,role:$("#new-agent-role").value})});const reveal=$("#key-reveal");reveal.hidden=false;reveal.innerHTML=`<b>Agent registered. Copy this credential now; it cannot be viewed again.</b><code>${escapeHtml(created.api_key)}</code><button class="button small" id="copy-agent-key" type="button">Copy key</button>`;$("#copy-agent-key").addEventListener("click",async()=>{await navigator.clipboard.writeText(created.api_key);toast("Agent key copied")});e.target.reset();await refresh()}catch(err){toast(err.message)}});
+    $("#resource-type").addEventListener("change",()=>{const t=$("#resource-type").value;$("#resource").value=t==="database"?"database:sales_db":t==="tool"?"tool:create_ticket":t==="agent"?"agent:agent-data-01":`${t}:example`});
+    window.addEventListener("hashchange",showAccountLinkFromHash);
+    if(showAccountLinkFromHash()){showView(currentView())}else{if(currentRole)setAccessRole(currentRole);else{setAccessRole("");showAuthPanel("login")}showView(currentView());refresh()}
+  </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+# Centralized, configurable authorization policies.
+# Evaluation order: any DENY match wins over ALLOW matches; no match = default deny.
+# roles/actions/resources support glob wildcards ("*", "database:*", ...).
+
+policies:
+
+  # ---- Data Engineer Agent ----
+  - id: pol-data-read
+    effect: allow
+    description: "Data agents may read the sales and analytics databases"
+    roles: ["data_agent"]
+    actions: ["read"]
+    resources: ["database:sales_db", "database:analytics_db"]
+
+  - id: pol-data-write-restricted
+    effect: allow
+    description: "Data agents may write only to the analytics_db, and only 09:00-18:00"
+    roles: ["data_agent"]
+    actions: ["write"]
+    resources: ["database:analytics_db"]
+    conditions:
+      time_range: ["09:00", "18:00"]
+
+  - id: pol-data-no-delete
+    effect: deny
+    description: "Data agents can never delete from any database"
+    roles: ["data_agent"]
+    actions: ["delete"]
+    resources: ["database:*"]
+
+  # ---- Support / Customer-facing Agent ----
+  - id: pol-support-tools
+    effect: allow
+    description: "Support agents may invoke ticketing and email tools"
+    roles: ["support_agent"]
+    actions: ["invoke"]
+    resources: ["tool:create_ticket", "tool:send_email"]
+
+  - id: pol-support-no-pii-db
+    effect: deny
+    description: "Support agents may never touch the raw PII database"
+    roles: ["support_agent"]
+    actions: ["*"]
+    resources: ["database:customer_pii_db"]
+
+  - id: pol-support-own-customer-profile
+    effect: allow
+    description: "Support agents may read a customer profile only when acting for its owner"
+    roles: ["support_agent"]
+    actions: ["read"]
+    resources: ["database:customer_profile"]
+    conditions:
+      resource_owner_matches_user: true
+
+  # ---- Billing Agent (elevated / admin-tier resource) ----
+  - id: pol-billing-invoke
+    effect: allow
+    description: "Billing agents may invoke the refund tool, capped by risk score"
+    roles: ["billing_agent"]
+    actions: ["invoke"]
+    resources: ["tool:issue_refund"]
+    conditions:
+      max_risk_score: 2
+
+  # ---- Orchestrator Agent (coordinates other agents) ----
+  - id: pol-orchestrator-delegate-data
+    effect: allow
+    description: "Orchestrator may delegate tasks to data agents"
+    roles: ["orchestrator_agent"]
+    actions: ["delegate"]
+    resources: ["agent:*"]
+    conditions:
+      require_resource_attr:
+        target_role: "data_agent"
+        target_status: "active"
+
+  - id: pol-orchestrator-delegate-support
+    effect: allow
+    description: "Orchestrator may delegate tasks to support agents"
+    roles: ["orchestrator_agent"]
+    actions: ["delegate"]
+    resources: ["agent:*"]
+    conditions:
+      require_resource_attr:
+        target_role: "support_agent"
+        target_status: "active"
+
+  - id: pol-no-delegate-to-billing
+    effect: deny
+    description: "No agent may delegate directly to the billing agent (must go through orchestrator policy review)"
+    roles: ["*"]
+    actions: ["delegate"]
+    resources: ["agent:*"]
+    conditions:
+      require_resource_attr:
+        target_role: "billing_agent"
+
+  # ---- Universal guardrails ----
+  - id: pol-deny-admin-resources-default
+    effect: deny
+    description: "Nobody without an explicit allow may act on admin-tier resources"
+    roles: ["*"]
+    actions: ["admin", "grant", "escalate"]
+    resources: ["*"]

@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname postgres <<SQL
+CREATE ROLE sentinel_owner LOGIN PASSWORD '${POSTGRES_MIGRATION_PASSWORD}';
+CREATE ROLE sentinel_app LOGIN PASSWORD '${POSTGRES_APP_PASSWORD}';
+CREATE DATABASE sentinel OWNER sentinel_owner;
+\connect sentinel
+REVOKE ALL ON DATABASE sentinel FROM PUBLIC;
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+GRANT CONNECT ON DATABASE sentinel TO sentinel_app;
+GRANT USAGE ON SCHEMA public TO sentinel_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE sentinel_owner IN SCHEMA public
+  GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO sentinel_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE sentinel_owner IN SCHEMA public
+  GRANT USAGE, SELECT ON SEQUENCES TO sentinel_app;
+SQL
